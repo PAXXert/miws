@@ -285,3 +285,5 @@ footer .cols a{color:var(--ink)}
 .beam{position:fixed;inset:0;pointer-events:none;z-index:5;background:radial-gradient(circle at var(--mx,50%) var(--my,45%),transparent 0,transparent 18vmax,rgba(0,0,0,.62) 46vmax);transition:opacity .6s}
 body.lock .beam{opacity:0}
 @media (hover:none){.beam{background:radial-gradient(ellipse at 50% 45%,transparent 30%,rgba(0,0,0,.5) 90%)}}
+.lb .dl{all:unset;position:absolute;z-index:3;top:18px;right:calc(var(--g) + 120px);padding:10px 16px;border:1px solid #ffffff38;border-radius:999px;cursor:pointer;font-size:11px;letter-spacing:.16em;text-transform:uppercase;background:#0d0d0c;transition:background .3s,color .3s}
+.lb .dl:hover{background:var(--ink);color:var(--bg)}

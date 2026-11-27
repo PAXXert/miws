@@ -62,7 +62,7 @@ const li=$('img',lb),cap=$('#lbc b',lb);let L=[],k=0,open=false;
 const big=()=>innerWidth*devicePixelRatio>1700?2560:1600;
 function draw(){const el=L[k];li.classList.add('fade');const src=`${el.dataset.full}-${big()}.avif`;const im=new Image();
  im.onload=im.onerror=()=>{li.src=src;li.classList.remove('fade')};im.src=src;
- cap.textContent=`${el.dataset.cap||''}  ·  ${k+1} / ${L.length}`;
+ cap.textContent=`${el.dataset.cap||''}  ·  ${k+1} / ${L.length}`;const dl=$('.dl',lb);if(dl){dl.href=`${el.dataset.full}.jpg`;dl.setAttribute('download',`MIWS-${el.dataset.full.split('/').pop()}.jpg`)}
  [L[k+1],L[k-1]].forEach(x=>{if(x)new Image().src=`${x.dataset.full}-${big()}.avif`})}
 function openLb(el){L=$$('[data-full]').filter(x=>x.offsetParent!==null||x.closest('.hz'));k=Math.max(0,L.indexOf(el));
  open=true;lb.classList.add('open');lb.setAttribute('aria-hidden','false');B.classList.add('lock');draw();
