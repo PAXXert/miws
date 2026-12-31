@@ -44,14 +44,14 @@ soc.innerHTML=(ON?`<button type="button" class="s-like" aria-label="Like" aria-p
 +`<button type="button" class="s-share" aria-label="Share">${svg('<path d="M8 9.800V2.400M5.300 4.900 8 2.200l2.700 2.700M3.200 8.200v5.200h9.600V8.200"/>')}</button>`;
 bar.insertBefore(soc,bar.querySelector('.arrows'));
 const say=document.createElement('div');say.className='say';say.setAttribute('role','status');lb.append(say);
-let sayT;const toast=t=>{say.textContent=t;say.classList.add('on');clearTimeout(sayT);sayT=setTimeout(()=>say.classList.remove('on'),2200)};
+let sayT;const toast=(t,mid)=>{say.textContent=t;say.classList.toggle('mid',!!mid);if(mid)say.insertAdjacentHTML('afterbegin',svg('<path d="M3 8.5l3.300 3.300L13 4.800"/>'));say.classList.add('on');clearTimeout(sayT);sayT=setTimeout(()=>say.classList.remove('on'),2200)};
 const $=s=>lb.querySelector(s);
 let id='';
 
 /* partage : feuille du téléphone, sinon copie du lien */
 $('.s-share').addEventListener('click',async()=>{const url=`${location.origin}${location.pathname}#${id}`;
  if(navigator.share&&matchMedia('(hover:none)').matches){try{await navigator.share({title:document.title,url})}catch(e){if(e.name!=='AbortError')toast('Could not share')}return}
- try{await navigator.clipboard.writeText(url);toast('Link copied')}catch(e){prompt('Copy this link',url)}});
+ try{await navigator.clipboard.writeText(url);toast('Link copied',true)}catch(e){prompt('Copy this link',url)}});
 
 if(!ON){addEventListener('miws:photo',()=>{id=lb.dataset.id});id=lb.dataset.id||'';return}
 

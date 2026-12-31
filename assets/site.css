@@ -298,6 +298,10 @@ body.lock .beam{opacity:0}
 .soc button:focus-visible,.coms button:focus-visible{outline:1px solid var(--mute);outline-offset:2px}
 .say{position:absolute;z-index:6;left:50%;bottom:84px;transform:translateX(-50%);padding:9px 16px;border-radius:999px;background:var(--ink);color:var(--bg);font-size:12px;white-space:nowrap;opacity:0;pointer-events:none;transition:opacity .3s}
 .say.on{opacity:1}
+/* lien copié : au milieu de l'écran, avec une coche */
+.say.mid{top:50%;bottom:auto;transform:translate(-50%,-50%) scale(.96);display:flex;align-items:center;gap:12px;padding:16px 26px;font-size:15px;box-shadow:0 12px 48px #000a;transition:opacity .3s,transform .4s var(--ease)}
+.say.mid.on{transform:translate(-50%,-50%)}
+.say.mid svg{width:18px;height:18px}
 .coms{position:absolute;z-index:5;top:0;right:0;bottom:0;width:min(360px,100%);display:flex;flex-direction:column;background:#121211;border-left:1px solid var(--line);transform:translateX(100%);visibility:hidden;transition:transform .5s var(--ease),visibility 0s .5s}
 .coms.on{transform:none;visibility:visible;transition:transform .5s var(--ease)}
 .coms header{display:flex;justify-content:space-between;align-items:center;padding:16px 12px 16px 24px;color:var(--mute);font-size:11px;letter-spacing:.14em;text-transform:uppercase}
