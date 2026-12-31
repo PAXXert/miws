@@ -287,3 +287,34 @@ body.lock .beam{opacity:0}
 @media (hover:none){.beam{background:radial-gradient(ellipse at 50% 45%,transparent 30%,rgba(0,0,0,.5) 90%)}}
 .lb .dl{all:unset;position:absolute;z-index:3;top:18px;right:calc(var(--g) + 120px);padding:10px 16px;border:1px solid #ffffff38;border-radius:999px;cursor:pointer;font-size:11px;letter-spacing:.16em;text-transform:uppercase;background:#0d0d0c;transition:background .3s,color .3s}
 .lb .dl:hover{background:var(--ink);color:var(--bg)}
+
+/* like, commentaires, partage : discrets, seulement dans la visionneuse */
+.soc{display:flex;gap:4px;margin-left:auto}
+.soc button{all:unset;cursor:pointer;display:flex;align-items:center;gap:5px;min-width:24px;height:40px;padding:0 8px;color:var(--mute);opacity:.75;transition:color .3s,opacity .3s}
+.soc button:hover,.soc button.on,.soc button[aria-expanded=true]{color:var(--ink);opacity:1}
+.soc svg{width:16px;height:16px;flex:none;margin:auto}
+.soc .on svg{fill:currentColor}
+.soc i{font-style:normal;letter-spacing:.04em}.soc i:empty{display:none}
+.soc button:focus-visible,.coms button:focus-visible{outline:1px solid var(--mute);outline-offset:2px}
+.say{position:absolute;z-index:6;left:50%;bottom:84px;transform:translateX(-50%);padding:9px 16px;border-radius:999px;background:var(--ink);color:var(--bg);font-size:12px;white-space:nowrap;opacity:0;pointer-events:none;transition:opacity .3s}
+.say.on{opacity:1}
+.coms{position:absolute;z-index:5;top:0;right:0;bottom:0;width:min(360px,100%);display:flex;flex-direction:column;background:#121211;border-left:1px solid var(--line);transform:translateX(100%);visibility:hidden;transition:transform .5s var(--ease),visibility 0s .5s}
+.coms.on{transform:none;visibility:visible;transition:transform .5s var(--ease)}
+.coms header{display:flex;justify-content:space-between;align-items:center;padding:16px 12px 16px 24px;color:var(--mute);font-size:11px;letter-spacing:.14em;text-transform:uppercase}
+.coms button{all:unset;cursor:pointer}
+.coms .c-x{display:grid;place-items:center;width:40px;height:40px;color:var(--ink)}.coms .c-x svg{width:14px;height:14px}
+.coms ul{flex:1;overflow-y:auto;overscroll-behavior:contain;list-style:none;padding:0 24px}
+.coms li{padding:14px 0;border-top:1px solid var(--line);line-height:1.5}
+.coms .c-none{color:var(--mute)}
+.c-h{display:flex;gap:10px;align-items:baseline;font-size:12px;color:var(--mute)}
+.c-h b{font-weight:400;color:var(--ink);overflow-wrap:anywhere}.c-h time{white-space:nowrap}
+.coms .c-del{margin-left:auto;text-decoration:underline;text-underline-offset:3px}
+.coms li p{margin-top:4px;white-space:pre-line;overflow-wrap:anywhere}
+.coms form{display:grid;gap:10px;padding:16px 24px calc(20px + env(safe-area-inset-bottom));border-top:1px solid var(--line)}
+.coms input,.coms textarea{font:inherit;font-size:16px;color:var(--ink);background:none;border:0;border-bottom:1px solid var(--line);border-radius:0;padding:8px 0;width:100%;resize:none;outline:0}
+.coms input:focus,.coms textarea:focus{border-color:var(--mute)}
+.coms ::placeholder{color:var(--mute);opacity:1}
+.coms form button{justify-self:end;padding:10px 0 10px 16px}.coms button:disabled{opacity:.4}
+@media (min-width:761px){.lb.talk .x,.lb.talk .dl,.lb.talk .zone.n{visibility:hidden}.lb.talk>img{max-width:calc(100vw - 440px);translate:-180px 0}.lb.talk .bar{right:calc(360px + var(--g))}}
+@media (max-width:760px){.coms{top:auto;width:100%;height:62svh;border-left:0;border-top:1px solid var(--line);transform:translateY(100%)}
+ .lb .bar{gap:8px}.soc{gap:0}.soc button{padding:0 7px}}

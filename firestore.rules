@@ -1,0 +1,30 @@
+rules_version = '2';
+// Règles de la base du site MIWS. À coller dans Firebase > Firestore Database > Règles.
+service cloud.firestore {
+  match /databases/{db}/documents {
+    function connecte() { return request.auth != null; }
+    function photoValide(p) { return p.matches('^[A-Za-z0-9_-]{1,64}$'); }
+
+    // Un like = un document vide au nom du visiteur anonyme : un seul par personne et par photo.
+    match /photos/{p}/likes/{u} {
+      allow read: if true;
+      allow create: if connecte() && request.auth.uid == u && photoValide(p) && request.resource.data.size() == 0;
+      allow delete: if connecte() && request.auth.uid == u;
+    }
+
+    // Commentaires : texte court, sans lien, non modifiables ; chacun peut supprimer les siens.
+    match /photos/{p}/comments/{c} {
+      allow read: if true;
+      allow create: if connecte() && photoValide(p)
+        && request.resource.data.keys().hasOnly(['name', 'text', 'uid', 'at'])
+        && request.resource.data.uid == request.auth.uid
+        && request.resource.data.at == request.time
+        && request.resource.data.name is string
+        && request.resource.data.name.size() > 0 && request.resource.data.name.size() <= 40
+        && request.resource.data.text is string
+        && request.resource.data.text.size() > 0 && request.resource.data.text.size() <= 500
+        && !(request.resource.data.name + ' ' + request.resource.data.text).lower().matches('(?s).*(https?://|www[.]).*');
+      allow delete: if connecte() && resource.data.uid == request.auth.uid;
+    }
+  }
+}
